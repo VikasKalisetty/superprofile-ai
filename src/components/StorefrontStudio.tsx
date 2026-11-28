@@ -15,7 +15,6 @@ import {
   LogOut,
   Pencil,
   ShoppingBag,
-  Sparkles,
   Plus,
   X,
 } from "lucide-react";
@@ -32,6 +31,7 @@ import AuthDialog, {
   type AuthDialogMode,
 } from "@/components/AuthDialog";
 import ProductComparison from "@/components/ProductComparison";
+import SuperProfileLogo from "@/components/SuperProfileLogo";
 import {
   creatorLanguages,
   creatorProfileSchema,
@@ -120,7 +120,7 @@ function PublishSuccessDialog({
           href={url}
           target="_blank"
           rel="noreferrer"
-          className="mt-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-violet-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-violet-700"
+          className="mt-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
         >
           Open storefront
           <ExternalLink aria-hidden="true" size={16} />
@@ -196,14 +196,14 @@ function ProductCard({
       }}
       className={`flex h-full flex-col overflow-hidden rounded-2xl border bg-white shadow-sm transition ${
         mode === "edit"
-          ? `cursor-grab border-slate-200 hover:-translate-y-0.5 hover:border-violet-300 hover:shadow-md active:cursor-grabbing ${
-              isDropTarget ? "border-violet-500 ring-2 ring-violet-200" : ""
+          ? `cursor-grab border-slate-200 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md active:cursor-grabbing ${
+              isDropTarget ? "border-blue-500 ring-2 ring-blue-200" : ""
             }`
           : "border-slate-200"
       }`}
     >
       <div className="flex items-center justify-between gap-3 px-5 pt-5">
-        <span className="rounded-full bg-violet-50 px-3 py-1 text-xs font-semibold text-violet-700">
+        <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
           {product.format}
         </span>
         <div className="flex items-center gap-2">
@@ -215,7 +215,7 @@ function ProductCard({
               type="button"
               onClick={onEdit}
               aria-label={`Edit ${product.title}`}
-              className="flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition hover:bg-violet-50 hover:text-violet-700"
+              className="flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition hover:bg-blue-50 hover:text-blue-700"
             >
               <Pencil aria-hidden="true" size={16} />
             </button>
@@ -235,7 +235,7 @@ function ProductCard({
         <span className="mt-2 block text-sm leading-6 text-slate-600">
           {product.description}
         </span>
-        <span className="mt-3 block text-sm font-semibold text-violet-700">
+        <span className="mt-3 block text-sm font-semibold text-blue-700">
           {mode === "edit"
             ? "Click to edit product"
             : expanded
@@ -259,7 +259,7 @@ function ProductCard({
                   >
                     <Check
                       aria-hidden="true"
-                      className="mt-0.5 shrink-0 text-violet-600"
+                      className="mt-0.5 shrink-0 text-blue-600"
                       size={16}
                     />
                     {item}
@@ -288,7 +288,7 @@ function ProductCard({
                 disabled={!canMoveEarlier}
                 aria-label={`Move ${product.title} earlier`}
                 title="Move earlier"
-                className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition hover:bg-violet-50 hover:text-violet-700 disabled:cursor-not-allowed disabled:opacity-30"
+                className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition hover:bg-blue-50 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-30"
               >
                 <ArrowUp aria-hidden="true" size={15} />
               </button>
@@ -298,7 +298,7 @@ function ProductCard({
                 disabled={!canMoveLater}
                 aria-label={`Move ${product.title} later`}
                 title="Move later"
-                className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition hover:bg-violet-50 hover:text-violet-700 disabled:cursor-not-allowed disabled:opacity-30"
+                className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition hover:bg-blue-50 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-30"
               >
                 <ArrowDown aria-hidden="true" size={15} />
               </button>
@@ -313,7 +313,7 @@ function ProductCard({
                       ? "Add to main products"
                       : "Main products are limited to six"
                   }
-                  className="inline-flex min-h-8 items-center gap-1 rounded-lg bg-violet-50 px-2 text-xs font-semibold text-violet-700 transition hover:bg-violet-100 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex min-h-8 items-center gap-1 rounded-lg bg-blue-50 px-2 text-xs font-semibold text-blue-700 transition hover:bg-blue-100 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <Plus aria-hidden="true" size={14} />
                   Add to main
@@ -364,7 +364,7 @@ function ProductCard({
               <button
                 type="button"
                 onClick={onBuy}
-                className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-violet-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-violet-700"
+                className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
               >
                 <ShoppingBag aria-hidden="true" size={17} />
                 {product.cta_label} — {formatPrice(product.price_inr)}
@@ -441,7 +441,7 @@ function ProductEditor({
       >
         <div className="mb-5 flex items-start justify-between gap-4">
           <div>
-            <p className="text-sm font-medium text-violet-700">Edit product</p>
+            <p className="text-sm font-medium text-blue-700">Edit product</p>
             <h2
               id="product-editor-title"
               className="mt-1 text-2xl font-semibold text-slate-950"
@@ -465,7 +465,7 @@ function ProductEditor({
             <input
               value={title}
               onChange={(event) => setTitle(event.target.value)}
-              className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 px-3 text-slate-900 outline-none focus:border-violet-400 focus:ring-4 focus:ring-violet-100"
+              className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 px-3 text-slate-900 outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
               required
             />
           </label>
@@ -481,7 +481,7 @@ function ProductEditor({
                   );
                   if (selectedFormat) setFormat(selectedFormat);
                 }}
-                className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-slate-900 outline-none focus:border-violet-400 focus:ring-4 focus:ring-violet-100"
+                className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-slate-900 outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
               >
                 {productFormats.map((item) => (
                   <option key={item} value={item}>
@@ -498,7 +498,7 @@ function ProductEditor({
                 step="1"
                 value={price}
                 onChange={(event) => setPrice(event.target.value)}
-                className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 px-3 text-slate-900 outline-none focus:border-violet-400 focus:ring-4 focus:ring-violet-100"
+                className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 px-3 text-slate-900 outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
                 required
               />
             </label>
@@ -510,7 +510,7 @@ function ProductEditor({
               value={description}
               onChange={(event) => setDescription(event.target.value)}
               rows={3}
-              className="mt-1.5 w-full resize-y rounded-xl border border-slate-200 px-3 py-2.5 text-slate-900 outline-none focus:border-violet-400 focus:ring-4 focus:ring-violet-100"
+              className="mt-1.5 w-full resize-y rounded-xl border border-slate-200 px-3 py-2.5 text-slate-900 outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
               required
             />
           </label>
@@ -521,7 +521,7 @@ function ProductEditor({
               value={included}
               onChange={(event) => setIncluded(event.target.value)}
               rows={4}
-              className="mt-1.5 w-full resize-y rounded-xl border border-slate-200 px-3 py-2.5 text-slate-900 outline-none focus:border-violet-400 focus:ring-4 focus:ring-violet-100"
+              className="mt-1.5 w-full resize-y rounded-xl border border-slate-200 px-3 py-2.5 text-slate-900 outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
               required
             />
           </label>
@@ -532,7 +532,7 @@ function ProductEditor({
               value={rationale}
               onChange={(event) => setRationale(event.target.value)}
               rows={2}
-              className="mt-1.5 w-full resize-y rounded-xl border border-slate-200 px-3 py-2.5 text-slate-900 outline-none focus:border-violet-400 focus:ring-4 focus:ring-violet-100"
+              className="mt-1.5 w-full resize-y rounded-xl border border-slate-200 px-3 py-2.5 text-slate-900 outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
               required
             />
           </label>
@@ -542,7 +542,7 @@ function ProductEditor({
             <input
               value={ctaLabel}
               onChange={(event) => setCtaLabel(event.target.value)}
-              className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 px-3 text-slate-900 outline-none focus:border-violet-400 focus:ring-4 focus:ring-violet-100"
+              className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 px-3 text-slate-900 outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
               required
             />
           </label>
@@ -563,7 +563,7 @@ function ProductEditor({
             </button>
             <button
               type="submit"
-              className="min-h-11 flex-1 rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-violet-700"
+              className="min-h-11 flex-1 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
             >
               Save changes
             </button>
@@ -618,7 +618,7 @@ function ProfileEditor({
       >
         <div className="mb-5 flex items-start justify-between gap-4">
           <div>
-            <p className="text-sm font-medium text-violet-700">
+            <p className="text-sm font-medium text-blue-700">
               Creator profile
             </p>
             <h2
@@ -644,7 +644,7 @@ function ProfileEditor({
             <input
               value={displayName}
               onChange={(event) => setDisplayName(event.target.value)}
-              className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 px-3 outline-none focus:border-violet-400 focus:ring-4 focus:ring-violet-100"
+              className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 px-3 outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
               required
             />
           </label>
@@ -653,7 +653,7 @@ function ProfileEditor({
             <input
               value={handle}
               onChange={(event) => setHandle(event.target.value)}
-              className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 px-3 outline-none focus:border-violet-400 focus:ring-4 focus:ring-violet-100"
+              className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 px-3 outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
             />
           </label>
           <label className="block text-sm font-medium text-slate-700">
@@ -661,7 +661,7 @@ function ProfileEditor({
             <input
               value={niche}
               onChange={(event) => setNiche(event.target.value)}
-              className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 px-3 outline-none focus:border-violet-400 focus:ring-4 focus:ring-violet-100"
+              className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 px-3 outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
               required
             />
           </label>
@@ -672,7 +672,7 @@ function ProfileEditor({
               onChange={(event) => setBio(event.target.value)}
               maxLength={220}
               rows={3}
-              className="mt-1.5 w-full resize-y rounded-xl border border-slate-200 px-3 py-2.5 outline-none focus:border-violet-400 focus:ring-4 focus:ring-violet-100"
+              className="mt-1.5 w-full resize-y rounded-xl border border-slate-200 px-3 py-2.5 outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
               required
             />
           </label>
@@ -686,7 +686,7 @@ function ProfileEditor({
                 );
                 if (selectedLanguage) setLanguage(selectedLanguage);
               }}
-              className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-white px-3 outline-none focus:border-violet-400 focus:ring-4 focus:ring-violet-100"
+              className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-white px-3 outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
             >
               {creatorLanguages.map((item) => (
                 <option key={item} value={item}>
@@ -710,7 +710,7 @@ function ProfileEditor({
             </button>
             <button
               type="submit"
-              className="min-h-11 flex-1 rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-violet-700"
+              className="min-h-11 flex-1 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
             >
               Save profile
             </button>
@@ -737,7 +737,7 @@ function DemoCheckout({
         className="w-full max-w-md rounded-t-3xl bg-white p-6 shadow-2xl sm:rounded-3xl"
       >
         <div className="flex items-start justify-between gap-4">
-          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-50 text-violet-700">
+          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-700">
             <ShoppingBag aria-hidden="true" size={22} />
           </span>
           <button
@@ -749,7 +749,7 @@ function DemoCheckout({
             <X aria-hidden="true" size={17} />
           </button>
         </div>
-        <p className="mt-5 text-sm font-semibold text-violet-700">
+        <p className="mt-5 text-sm font-semibold text-blue-700">
           DEMO CHECKOUT
         </p>
         <h2
@@ -1200,12 +1200,10 @@ export default function StorefrontStudio({
             >
               <ArrowLeft aria-hidden="true" size={17} />
             </button>
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-violet-600 text-white">
-              <Sparkles aria-hidden="true" size={18} />
-            </span>
-            <span className="hidden text-sm font-bold tracking-[0.12em] text-slate-900 sm:inline">
-              SUPERPROFILE
-            </span>
+            <SuperProfileLogo
+              size={36}
+              wordmarkClassName="hidden text-sm text-slate-950 sm:inline"
+            />
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
@@ -1253,7 +1251,7 @@ export default function StorefrontStudio({
                 onClick={() => void handleSignOut()}
                 aria-label="Sign out"
                 title="Sign out"
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition hover:border-violet-300 hover:text-violet-700"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition hover:border-blue-300 hover:text-blue-700"
               >
                 <LogOut aria-hidden="true" size={17} />
               </button>
@@ -1263,7 +1261,7 @@ export default function StorefrontStudio({
               onClick={handlePublish}
               disabled={isCheckingSession || isPublishing}
               aria-label="Publish storefront"
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-violet-600 px-3 text-sm font-semibold text-white transition hover:bg-violet-700 disabled:cursor-wait disabled:opacity-60 sm:px-4"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-blue-600 px-3 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-wait disabled:opacity-60 sm:px-4"
             >
               {isPublishing || isCheckingSession ? (
                 <LoaderCircle
@@ -1296,11 +1294,11 @@ export default function StorefrontStudio({
           </p>
         )}
         {mode === "edit" && (
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-violet-100 bg-violet-50 px-4 py-3 text-sm text-violet-950">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-blue-950">
             <span className="font-medium">
               Editing mode · Select your profile or a product to customize it.
             </span>
-            <span className="text-violet-700">
+            <span className="text-blue-700">
               {session?.user.email
                 ? `Signed in as ${session.user.email}`
                 : "Your changes save automatically"}
@@ -1312,15 +1310,15 @@ export default function StorefrontStudio({
           <div
             aria-hidden="true"
             className={`absolute -right-20 -top-32 h-72 w-72 rounded-full blur-3xl ${
-              mode === "preview" ? "bg-blue-500/25" : "bg-violet-600/25"
+              mode === "preview" ? "bg-blue-500/25" : "bg-blue-600/25"
             }`}
           />
           <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center">
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-violet-500 text-2xl font-bold text-white">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-blue-500 text-2xl font-bold text-white">
               {creator.display_name.trim().charAt(0).toUpperCase()}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-medium text-violet-200">
+              <p className="text-sm font-medium text-blue-200">
                 {creator.niche}
                 {creator.handle
                   ? ` · ${creator.handle.startsWith("@") ? creator.handle : `@${creator.handle}`}`
@@ -1348,7 +1346,7 @@ export default function StorefrontStudio({
 
         <div className="mb-5 mt-9 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-sm font-medium text-violet-700">
+            <p className="text-sm font-medium text-blue-700">
               {mode === "preview"
                 ? "A storefront made for your audience"
                 : "A focused first lineup"}

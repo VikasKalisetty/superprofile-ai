@@ -8,6 +8,17 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-blue-50: #ecfaff;
+  --color-blue-100: #d7f4ff;
+  --color-blue-200: #b7eaff;
+  --color-blue-300: #83d8ff;
+  --color-blue-400: #4fc4ff;
+  --color-blue-500: #22aaff;
+  --color-blue-600: #1c64ff;
+  --color-blue-700: #1854d4;
+  --color-blue-800: #1645aa;
+  --color-blue-900: #173a84;
+  --color-blue-950: #0c2456;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }

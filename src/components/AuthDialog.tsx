@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { X } from "lucide-react";
 import type { Session } from "@supabase/supabase-js";
+import SuperProfileLogo from "@/components/SuperProfileLogo";
 import { supabase } from "@/lib/supabase";
 
 export type AuthDialogMode = "sign_in" | "sign_up";
@@ -116,9 +117,13 @@ export default function AuthDialog({
       >
         <div className="mb-6 flex items-start justify-between gap-4">
           <div>
-            <p className="text-sm font-semibold text-violet-700">
-              SUPERPROFILE ACCOUNT
-            </p>
+            <div className="mb-2 flex items-center gap-2">
+              <SuperProfileLogo
+                size={24}
+                wordmarkClassName="text-sm text-slate-950"
+              />
+              <span className="text-sm font-medium text-slate-500">Account</span>
+            </div>
             <h2
               id="auth-dialog-title"
               className="mt-1 text-2xl font-semibold tracking-tight text-slate-950"
@@ -178,7 +183,7 @@ export default function AuthDialog({
                 value={fullName}
                 onChange={(event) => setFullName(event.target.value)}
                 placeholder="Any name or nickname"
-                className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 px-3 outline-none focus:border-violet-400 focus:ring-4 focus:ring-violet-100"
+                className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 px-3 outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
                 required
               />
               <span className="mt-1 block text-xs font-normal text-slate-400">
@@ -193,7 +198,7 @@ export default function AuthDialog({
               autoComplete="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 px-3 outline-none focus:border-violet-400 focus:ring-4 focus:ring-violet-100"
+              className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 px-3 outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
               required
             />
           </label>
@@ -207,7 +212,7 @@ export default function AuthDialog({
               minLength={8}
               value={password}
               onChange={(event) => setPassword(event.target.value)}
-              className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 px-3 outline-none focus:border-violet-400 focus:ring-4 focus:ring-violet-100"
+              className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 px-3 outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
               required
             />
             {mode === "sign_up" && (
@@ -237,7 +242,7 @@ export default function AuthDialog({
           <button
             type="submit"
             disabled={isSubmitting}
-            className="min-h-12 w-full rounded-xl bg-violet-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-violet-700 disabled:cursor-wait disabled:opacity-60"
+            className="min-h-12 w-full rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-wait disabled:opacity-60"
           >
             {isSubmitting
               ? "Please wait..."
@@ -256,7 +261,7 @@ export default function AuthDialog({
                 current === "sign_in" ? "sign_up" : "sign_in",
               )
             }
-            className="font-semibold text-violet-700 hover:text-violet-900"
+            className="font-semibold text-blue-700 hover:text-blue-900"
           >
             {mode === "sign_in" ? "Create an account" : "Sign in"}
           </button>

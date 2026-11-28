@@ -16,6 +16,7 @@ import type { User } from "@supabase/supabase-js";
 import AuthDialog, {
   type AuthDialogMode,
 } from "@/components/AuthDialog";
+import SuperProfileLogo from "@/components/SuperProfileLogo";
 import StorefrontStudio from "@/components/StorefrontStudio";
 import { creatorLanguages, storefrontDataSchema } from "@/lib/schema";
 import type { StorefrontData } from "@/lib/schema";
@@ -262,7 +263,7 @@ export default function Home() {
 
   return (
     <>
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-violet-950 px-4 py-8 sm:px-6 sm:py-12 lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(460px,0.95fr)] lg:items-stretch lg:bg-white lg:p-0">
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-blue-950 px-4 py-8 sm:px-6 sm:py-12 lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(460px,0.95fr)] lg:items-stretch lg:bg-white lg:p-0">
       <div className="absolute right-4 top-4 z-20 flex items-center gap-2 sm:right-6 sm:top-6">
         {authLoading ? (
           <span className="rounded-full bg-white/90 px-3 py-2 text-xs font-medium text-slate-600 shadow-sm">
@@ -273,7 +274,7 @@ export default function Home() {
             <button
               type="button"
               onClick={() => router.push("/dashboard")}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-violet-50 hover:text-violet-800"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-blue-50 hover:text-blue-800"
             >
               <UserRound aria-hidden="true" size={15} />
               <span className="hidden sm:inline">My portal</span>
@@ -282,7 +283,7 @@ export default function Home() {
               type="button"
               onClick={() => void handleSignOut()}
               aria-label="Sign out"
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-violet-50 hover:text-violet-800"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-blue-50 hover:text-blue-800"
             >
               <LogOut aria-hidden="true" size={15} />
               <span className="hidden sm:inline">Sign out</span>
@@ -293,7 +294,7 @@ export default function Home() {
             <button
               type="button"
               onClick={() => setAuthMode("sign_in")}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-violet-50 hover:text-violet-800"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-blue-50 hover:text-blue-800"
             >
               <LogIn aria-hidden="true" size={15} />
               Log in
@@ -301,7 +302,7 @@ export default function Home() {
             <button
               type="button"
               onClick={() => setAuthMode("sign_up")}
-              className="min-h-9 rounded-full bg-violet-600 px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-violet-700"
+              className="min-h-9 rounded-full bg-blue-600 px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-blue-700"
             >
               Sign up
             </button>
@@ -339,18 +340,18 @@ export default function Home() {
       </div>
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-violet-950/75 backdrop-blur-sm lg:hidden"
+        className="absolute inset-0 bg-blue-950/75 backdrop-blur-sm lg:hidden"
       />
 
-      <aside className="relative hidden min-h-screen flex-col justify-center overflow-hidden bg-violet-50 px-8 py-12 lg:flex lg:py-5 xl:px-14">
+      <aside className="relative hidden min-h-screen flex-col justify-center overflow-hidden bg-blue-50 px-8 py-12 lg:flex lg:py-5 xl:px-14">
         <div className="relative z-10 mx-auto w-full max-w-2xl">
-          <div className="mb-8 flex items-center gap-3 text-xl font-bold tracking-[0.2em] text-slate-900 lg:mb-5">
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-600 text-white">
-                <Sparkles aria-hidden="true" size={24} />
-            </span>
-            SUPERPROFILE
+          <div className="mb-8 lg:mb-5">
+            <SuperProfileLogo
+              size={48}
+              wordmarkClassName="text-2xl text-slate-950"
+            />
           </div>
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-violet-700 lg:text-xs">
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-700 lg:text-xs">
             Built for the next generation of creators
           </p>
           <h2 className="mt-4 max-w-xl text-4xl font-semibold leading-[1.08] tracking-tight text-slate-950 lg:mt-3 lg:text-3xl xl:text-4xl">
@@ -391,7 +392,7 @@ export default function Home() {
                   backgroundImage: `url(https://images.unsplash.com/${creator.photo}?auto=format&fit=crop&w=900&q=85)`,
                 }}
               >
-                <div className="absolute inset-0 bg-gradient-to-t from-violet-950/65 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-blue-950/65 via-transparent to-transparent" />
                 <span className="absolute bottom-4 left-4 rounded-full border border-white/40 bg-white/90 px-3 py-1.5 text-xs font-semibold text-slate-800 backdrop-blur">
                   {creator.label}
                 </span>
@@ -417,16 +418,15 @@ export default function Home() {
       </aside>
 
       <div className="relative z-10 flex w-full max-w-2xl flex-col items-center lg:max-w-none lg:justify-center lg:px-5 lg:py-3 xl:px-8">
-        <div className="mb-6 flex items-center gap-3 text-base font-semibold tracking-[0.2em] text-white sm:mb-8 lg:hidden">
-          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-violet-500">
-            <Sparkles aria-hidden="true" size={21} />
-          </span>
-          SUPERPROFILE
-        </div>
+        <SuperProfileLogo
+          size={40}
+          className="mb-6 sm:mb-8 lg:hidden"
+          wordmarkClassName="text-lg text-white"
+        />
 
         <section className="w-full rounded-[2rem] bg-white p-5 shadow-[0_30px_100px_rgba(0,0,0,0.35)] sm:p-9 lg:max-w-xl lg:border lg:border-slate-100 lg:p-5 lg:shadow-[0_20px_70px_rgba(15,23,42,0.1)]">
           <div className="mb-7 text-center lg:mb-3">
-            <span className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-violet-50 px-3 py-1 text-xs font-semibold text-violet-700 lg:mb-1">
+            <span className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 lg:mb-1">
               <Sparkles aria-hidden="true" size={13} />
               YOUR CREATOR BUSINESS, STARTS HERE
             </span>
@@ -450,7 +450,7 @@ export default function Home() {
                   (optional)
                 </span>
               </label>
-              <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-4 transition focus-within:border-violet-400 focus-within:bg-white focus-within:ring-4 focus-within:ring-violet-100">
+              <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-4 transition focus-within:border-blue-400 focus-within:bg-white focus-within:ring-4 focus-within:ring-blue-100">
                 <AtSign
                   aria-hidden="true"
                   className="shrink-0 text-slate-400"
@@ -502,7 +502,7 @@ export default function Home() {
                 placeholder="Tell us what you create, teach, or talk about in 1–2 lines. For example: I teach home workouts and Indian vegetarian protein recipes to busy professionals."
                 rows={4}
                 maxLength={2_000}
-                className="w-full resize-y rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm leading-6 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-violet-400 focus:bg-white focus:ring-4 focus:ring-violet-100 lg:h-24 lg:resize-none lg:py-2"
+                className="w-full resize-y rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm leading-6 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:bg-white focus:ring-4 focus:ring-blue-100 lg:h-24 lg:resize-none lg:py-2"
                 aria-describedby="description-hint"
               />
               <p
@@ -553,8 +553,8 @@ export default function Home() {
                       aria-pressed={audienceTier === tier}
                       className={`rounded-full border px-4 py-2 text-sm font-medium transition lg:px-3 lg:py-1.5 lg:text-xs ${
                         audienceTier === tier
-                          ? "border-violet-600 bg-violet-600 text-white shadow-sm"
-                          : "border-slate-200 bg-white text-slate-600 hover:border-violet-300 hover:text-violet-700"
+                          ? "border-blue-600 bg-blue-600 text-white shadow-sm"
+                          : "border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:text-blue-700"
                       }`}
                     >
                       {tier}
@@ -594,7 +594,7 @@ export default function Home() {
             <button
               type="submit"
               disabled={!canGenerate}
-              className="group flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-violet-600 px-5 py-3.5 text-base font-semibold text-white shadow-lg shadow-violet-200 transition hover:bg-violet-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500 disabled:shadow-none lg:min-h-11 lg:py-2 lg:text-sm"
+              className="group flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-blue-600 px-5 py-3.5 text-base font-semibold text-white shadow-lg shadow-blue-200 transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500 disabled:shadow-none lg:min-h-11 lg:py-2 lg:text-sm"
             >
               {isGenerating ? (
                 <>
@@ -620,15 +620,15 @@ export default function Home() {
             {isGenerating ? (
               <div
                 aria-live="polite"
-                className="space-y-2 rounded-2xl bg-violet-50 p-4"
+                className="space-y-2 rounded-2xl bg-blue-50 p-4"
               >
                 {generationSteps.map((step, index) => (
                   <p
                     key={step}
                     className={`flex items-center gap-2 text-sm transition ${
                       index <= activeStep
-                        ? "font-medium text-violet-800"
-                        : "text-violet-300"
+                        ? "font-medium text-blue-800"
+                        : "text-blue-300"
                     }`}
                   >
                     {index < activeStep ? (
@@ -640,7 +640,7 @@ export default function Home() {
                         size={16}
                       />
                     ) : (
-                      <span className="ml-1 mr-1 h-2 w-2 rounded-full bg-violet-200" />
+                      <span className="ml-1 mr-1 h-2 w-2 rounded-full bg-blue-200" />
                     )}
                     {step}
                   </p>

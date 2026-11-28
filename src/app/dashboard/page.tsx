@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { ArrowRight, ExternalLink, LogOut, Plus, Sparkles } from "lucide-react";
 import type { User } from "@supabase/supabase-js";
 import { z } from "zod";
+import SuperProfileLogo from "@/components/SuperProfileLogo";
 import { storefrontDataSchema, type StorefrontData } from "@/lib/schema";
 import { supabase } from "@/lib/supabase";
 
@@ -114,12 +115,10 @@ export default function CreatorDashboard() {
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
           <Link href="/" className="flex items-center gap-2">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-600 text-white">
-              <Sparkles aria-hidden="true" size={18} />
-            </span>
-            <span className="text-sm font-bold tracking-[0.12em] text-slate-900">
-              SUPERPROFILE
-            </span>
+            <SuperProfileLogo
+              size={36}
+              wordmarkClassName="text-base text-slate-950"
+            />
           </Link>
           <button
             type="button"
@@ -135,7 +134,7 @@ export default function CreatorDashboard() {
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
-            <p className="text-sm font-semibold text-violet-700">
+            <p className="text-sm font-semibold text-blue-700">
               CREATOR PORTAL
             </p>
             <h1 className="mt-1 text-3xl font-semibold tracking-tight text-slate-950">
@@ -149,7 +148,7 @@ export default function CreatorDashboard() {
             {hasDraft && (
               <Link
                 href="/"
-                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-violet-200 bg-white px-4 py-2.5 text-sm font-semibold text-violet-700 transition hover:bg-violet-50"
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-blue-200 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50"
               >
                 Continue your draft
                 <ArrowRight aria-hidden="true" size={16} />
@@ -158,7 +157,7 @@ export default function CreatorDashboard() {
             {!hasDraft && (
               <Link
                 href="/"
-                className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-violet-700"
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
               >
                 <Plus aria-hidden="true" size={17} />
                 Create storefront
@@ -187,7 +186,7 @@ export default function CreatorDashboard() {
                 key={storefront.slug}
                 className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
               >
-                <p className="text-sm font-medium text-violet-700">
+                <p className="text-sm font-medium text-blue-700">
                   {storefront.content.creator_profile.niche}
                 </p>
                 <h2 className="mt-1 text-xl font-semibold text-slate-950">
@@ -201,7 +200,7 @@ export default function CreatorDashboard() {
                 </p>
                 <Link
                   href={`/${storefront.slug}`}
-                  className="mt-5 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:border-violet-300 hover:text-violet-700"
+                  className="mt-5 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:border-blue-300 hover:text-blue-700"
                 >
                   View storefront
                   <ExternalLink aria-hidden="true" size={15} />
@@ -212,7 +211,7 @@ export default function CreatorDashboard() {
         ) : (
           !errorMessage && (
             <section className="mt-8 rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
-              <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-50 text-violet-700">
+              <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-700">
                 <Sparkles aria-hidden="true" size={22} />
               </span>
               <h2 className="mt-4 text-xl font-semibold text-slate-950">

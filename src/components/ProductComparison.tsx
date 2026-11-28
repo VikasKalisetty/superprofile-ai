@@ -49,11 +49,11 @@ export default function ProductComparison({
   return (
     <section
       aria-labelledby="product-comparison-title"
-      className="mt-10 rounded-3xl border border-violet-100 bg-white p-5 shadow-sm sm:p-7"
+      className="mt-10 rounded-3xl border border-blue-100 bg-white p-5 shadow-sm sm:p-7"
     >
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-sm font-medium text-violet-700">
+          <p className="text-sm font-medium text-blue-700">
             Compare your offers
           </p>
           <h2
@@ -72,7 +72,7 @@ export default function ProductComparison({
           <button
             type="button"
             onClick={addItem}
-            className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 transition hover:bg-violet-100"
+            className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700 transition hover:bg-blue-100"
           >
             <Plus aria-hidden="true" size={16} />
             Add comparison
@@ -82,11 +82,11 @@ export default function ProductComparison({
 
       <div className="mt-5 overflow-x-auto rounded-2xl border border-slate-200">
         <table className="w-full min-w-[620px] border-collapse text-left">
-          <thead className="bg-violet-50/70">
+          <thead className="bg-blue-50/70">
             <tr>
               <th
                 scope="col"
-                className="sticky left-0 z-10 min-w-56 bg-violet-50 px-4 py-3 text-xs font-semibold uppercase tracking-wide text-slate-600"
+                className="sticky left-0 z-10 min-w-56 bg-blue-50 px-4 py-3 text-xs font-semibold uppercase tracking-wide text-slate-600"
               >
                 Feature
               </th>
@@ -97,7 +97,7 @@ export default function ProductComparison({
                   className="min-w-36 px-4 py-3 text-sm font-semibold text-slate-800"
                 >
                   <span className="block">{product.title}</span>
-                  <span className="mt-1 block text-xs font-medium text-violet-700">
+                  <span className="mt-1 block text-xs font-medium text-blue-700">
                     ₹{product.price_inr.toLocaleString("en-IN")}
                   </span>
                 </th>
@@ -107,7 +107,7 @@ export default function ProductComparison({
           </thead>
           <tbody className="divide-y divide-slate-100">
             {items.map((item, index) => (
-              <tr key={item.id} className="hover:bg-violet-50/30">
+              <tr key={item.id} className="hover:bg-blue-50/30">
                 <th
                   scope="row"
                   className="sticky left-0 z-[1] bg-white px-4 py-3 text-sm font-medium text-slate-700"
@@ -125,7 +125,7 @@ export default function ProductComparison({
                           updateItem(item.id, { label: "New comparison" });
                         }
                       }}
-                      className="min-h-9 w-full rounded-lg border border-slate-200 bg-white px-2.5 text-sm outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-100"
+                      className="min-h-9 w-full rounded-lg border border-slate-200 bg-white px-2.5 text-sm outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
                     />
                   ) : (
                     item.label
@@ -143,12 +143,12 @@ export default function ProductComparison({
                           onChange={(event) =>
                             toggleProduct(item, product.id, event.target.checked)
                           }
-                          className="h-4 w-4 accent-violet-600"
+                          className="h-4 w-4 accent-blue-600"
                         />
                       ) : included ? (
                         <Check
                           aria-label={`Included in ${product.title}`}
-                          className="mx-auto text-violet-700"
+                          className="mx-auto text-blue-700"
                           size={18}
                         />
                       ) : (

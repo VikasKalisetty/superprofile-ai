@@ -61,10 +61,10 @@ async function PublishedStorefront({
     <main className="min-h-screen bg-slate-50 px-4 py-8 sm:px-6 sm:py-12">
       <div className="mx-auto max-w-5xl">
         <header className="mb-10 text-center">
-          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-600 text-white">
+          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-600 text-white">
             <Sparkles aria-hidden="true" size={22} />
           </span>
-          <p className="mt-5 text-sm font-semibold text-violet-700">
+          <p className="mt-5 text-sm font-semibold text-blue-700">
             {creator.niche}
             {creator.handle
               ? ` · ${creator.handle.startsWith("@") ? creator.handle : `@${creator.handle}`}`
@@ -80,7 +80,7 @@ async function PublishedStorefront({
 
         <section>
           <div className="mb-5 text-center">
-            <p className="text-sm font-medium text-violet-700">
+            <p className="text-sm font-medium text-blue-700">
               Made for this community
             </p>
             <h2 className="mt-1 text-2xl font-semibold text-slate-950">
@@ -94,7 +94,7 @@ async function PublishedStorefront({
                 className="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
               >
                 <div className="flex items-center justify-between gap-3 px-5 pt-5">
-                  <span className="rounded-full bg-violet-50 px-3 py-1 text-xs font-semibold text-violet-700">
+                  <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
                     {product.format}
                   </span>
                   <span className="text-lg font-bold text-slate-950">
@@ -109,10 +109,10 @@ async function PublishedStorefront({
                     <span className="mt-2 block text-sm leading-6 text-slate-600">
                       {product.description}
                     </span>
-                    <span className="mt-3 block text-sm font-semibold text-violet-700 group-open:hidden">
+                    <span className="mt-3 block text-sm font-semibold text-blue-700 group-open:hidden">
                       See what&apos;s included
                     </span>
-                    <span className="mt-3 hidden text-sm font-semibold text-violet-700 group-open:block">
+                    <span className="mt-3 hidden text-sm font-semibold text-blue-700 group-open:block">
                       Hide product details
                     </span>
                   </summary>

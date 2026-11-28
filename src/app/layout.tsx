@@ -16,6 +16,9 @@ export const metadata: Metadata = {
   title: "SuperProfile AI Storefront Generator",
   description:
     "Turn your creator profile into a ready-to-share storefront with AI.",
+  icons: {
+    icon: "/superprofile-mark.png",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
