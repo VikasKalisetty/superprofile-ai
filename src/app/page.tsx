@@ -5,12 +5,21 @@ import {
   AtSign,
   Check,
   LoaderCircle,
+  LogIn,
+  LogOut,
   Sparkles,
+  UserRound,
 } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
+import type { User } from "@supabase/supabase-js";
+import AuthDialog, {
+  type AuthDialogMode,
+} from "@/components/AuthDialog";
 import StorefrontStudio from "@/components/StorefrontStudio";
 import { creatorLanguages, storefrontDataSchema } from "@/lib/schema";
 import type { StorefrontData } from "@/lib/schema";
+import { supabase } from "@/lib/supabase";
 
 const audienceTiers = ["<5K", "5K–25K", "25K–100K"] as const;
 const generationSteps = [
@@ -63,6 +72,7 @@ function getErrorMessage(value: unknown): string | undefined {
 }
 
 export default function Home() {
+  const router = useRouter();
   const [instagramInput, setInstagramInput] = useState("");
   const [description, setDescription] = useState("");
   const [audienceTier, setAudienceTier] =
@@ -74,7 +84,34 @@ export default function Home() {
   const [fallbackMessage, setFallbackMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [storefront, setStorefront] = useState<StorefrontData | null>(null);
+  const [authUser, setAuthUser] = useState<User | null>(null);
+  const [authLoading, setAuthLoading] = useState(true);
+  const [authMode, setAuthMode] = useState<AuthDialogMode | null>(null);
+  const [accountError, setAccountError] = useState("");
   const descriptionRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    let active = true;
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!active) return;
+      setAuthUser(session?.user ?? null);
+      setAuthLoading(false);
+    });
+
+    void supabase.auth.getSession().then(({ data, error }) => {
+      if (!active) return;
+      if (error) setAccountError("We couldn't check your account status.");
+      else setAuthUser(data.session?.user ?? null);
+      setAuthLoading(false);
+    });
+
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
+  }, []);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -200,6 +237,21 @@ export default function Home() {
     }
   }
 
+  function handleAuthenticated() {
+    setAuthMode(null);
+    router.push("/dashboard");
+  }
+
+  async function handleSignOut() {
+    setAccountError("");
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+      setAccountError("We couldn't sign you out. Please try again.");
+      return;
+    }
+    setAuthUser(null);
+  }
+
   if (storefront) {
     return <StorefrontStudio data={storefront} onStartOver={startOver} />;
   }
@@ -209,10 +261,64 @@ export default function Home() {
     !isGenerating;
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-950 px-4 py-8 sm:px-6 sm:py-12">
+    <>
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-violet-950 px-4 py-8 sm:px-6 sm:py-12 lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(460px,0.95fr)] lg:items-stretch lg:bg-white lg:p-0">
+      <div className="absolute right-4 top-4 z-20 flex items-center gap-2 sm:right-6 sm:top-6">
+        {authLoading ? (
+          <span className="rounded-full bg-white/90 px-3 py-2 text-xs font-medium text-slate-600 shadow-sm">
+            Checking account...
+          </span>
+        ) : authUser ? (
+          <>
+            <button
+              type="button"
+              onClick={() => router.push("/dashboard")}
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-violet-50 hover:text-violet-800"
+            >
+              <UserRound aria-hidden="true" size={15} />
+              <span className="hidden sm:inline">My portal</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => void handleSignOut()}
+              aria-label="Sign out"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-violet-50 hover:text-violet-800"
+            >
+              <LogOut aria-hidden="true" size={15} />
+              <span className="hidden sm:inline">Sign out</span>
+            </button>
+          </>
+        ) : (
+          <>
+            <button
+              type="button"
+              onClick={() => setAuthMode("sign_in")}
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-violet-50 hover:text-violet-800"
+            >
+              <LogIn aria-hidden="true" size={15} />
+              Log in
+            </button>
+            <button
+              type="button"
+              onClick={() => setAuthMode("sign_up")}
+              className="min-h-9 rounded-full bg-violet-600 px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-violet-700"
+            >
+              Sign up
+            </button>
+          </>
+        )}
+      </div>
+      {accountError && (
+        <p
+          role="alert"
+          className="absolute right-4 top-16 z-20 rounded-xl bg-rose-50 px-3 py-2 text-xs text-rose-700 shadow-sm sm:right-6"
+        >
+          {accountError}
+        </p>
+      )}
       <div
         aria-hidden="true"
-        className="absolute inset-0 grid grid-cols-3 grid-rows-2 gap-1 opacity-90"
+        className="absolute inset-0 grid grid-cols-3 grid-rows-2 gap-1 opacity-90 lg:hidden"
       >
         {[
           "photo-1517836357463-d25dfeac3438",
@@ -233,37 +339,111 @@ export default function Home() {
       </div>
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-slate-950/75 backdrop-blur-sm"
+        className="absolute inset-0 bg-violet-950/75 backdrop-blur-sm lg:hidden"
       />
 
-      <div className="relative z-10 flex w-full max-w-2xl flex-col items-center">
-        <div className="mb-6 flex items-center gap-2 text-sm font-semibold tracking-[0.2em] text-white sm:mb-8">
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-violet-500">
-            <Sparkles aria-hidden="true" size={17} />
+      <aside className="relative hidden min-h-screen flex-col justify-center overflow-hidden bg-violet-50 px-8 py-12 lg:flex lg:py-5 xl:px-14">
+        <div className="relative z-10 mx-auto w-full max-w-2xl">
+          <div className="mb-8 flex items-center gap-3 text-xl font-bold tracking-[0.2em] text-slate-900 lg:mb-5">
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-600 text-white">
+                <Sparkles aria-hidden="true" size={24} />
+            </span>
+            SUPERPROFILE
+          </div>
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-violet-700 lg:text-xs">
+            Built for the next generation of creators
+          </p>
+          <h2 className="mt-4 max-w-xl text-4xl font-semibold leading-[1.08] tracking-tight text-slate-950 lg:mt-3 lg:text-3xl xl:text-4xl">
+            You already have the knowledge. Let&apos;s make it sell.
+          </h2>
+          <p className="mt-4 max-w-lg text-base leading-7 text-slate-600 lg:mt-2 lg:text-sm lg:leading-6">
+            Turn what you teach, make, and share into simple offers your
+            community can actually buy.
+          </p>
+
+          <div className="mt-8 grid grid-cols-2 gap-3 lg:mt-5 lg:gap-2">
+            {[
+              {
+                photo: "photo-1534438327276-14e5300c3a48",
+                label: "Fitness creators",
+                className: "h-48 lg:h-36",
+              },
+              {
+                photo: "photo-1556911220-bff31c812dba",
+                label: "Food & cooking",
+                className: "mt-8 h-48 lg:mt-4 lg:h-36",
+              },
+              {
+                photo: "photo-1558655146-d09347e92766",
+                label: "Design & creativity",
+                className: "-mt-8 h-48 lg:-mt-4 lg:h-36",
+              },
+              {
+                photo: "photo-1521737711867-e3b97375f902",
+                label: "Coaches & educators",
+                className: "h-48 lg:h-36",
+              },
+            ].map((creator) => (
+              <div
+                key={creator.label}
+                className={`relative overflow-hidden rounded-3xl bg-cover bg-center shadow-lg ${creator.className}`}
+                style={{
+                  backgroundImage: `url(https://images.unsplash.com/${creator.photo}?auto=format&fit=crop&w=900&q=85)`,
+                }}
+              >
+                <div className="absolute inset-0 bg-gradient-to-t from-violet-950/65 via-transparent to-transparent" />
+                <span className="absolute bottom-4 left-4 rounded-full border border-white/40 bg-white/90 px-3 py-1.5 text-xs font-semibold text-slate-800 backdrop-blur">
+                  {creator.label}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-7 flex flex-wrap items-center gap-2 text-sm text-slate-600 lg:mt-4 lg:text-xs">
+            <span className="rounded-full bg-white px-3 py-2 shadow-sm">
+              Ebooks
+            </span>
+            <span className="rounded-full bg-white px-3 py-2 shadow-sm">
+              Courses
+            </span>
+            <span className="rounded-full bg-white px-3 py-2 shadow-sm">
+              1:1 sessions
+            </span>
+            <span className="rounded-full bg-white px-3 py-2 shadow-sm">
+              Communities
+            </span>
+          </div>
+        </div>
+      </aside>
+
+      <div className="relative z-10 flex w-full max-w-2xl flex-col items-center lg:max-w-none lg:justify-center lg:px-5 lg:py-3 xl:px-8">
+        <div className="mb-6 flex items-center gap-3 text-base font-semibold tracking-[0.2em] text-white sm:mb-8 lg:hidden">
+          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-violet-500">
+            <Sparkles aria-hidden="true" size={21} />
           </span>
           SUPERPROFILE
         </div>
 
-        <section className="w-full rounded-[2rem] bg-white p-5 shadow-[0_30px_100px_rgba(0,0,0,0.35)] sm:p-9">
-          <div className="mb-7 text-center">
-            <span className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-violet-50 px-3 py-1 text-xs font-semibold text-violet-700">
+        <section className="w-full rounded-[2rem] bg-white p-5 shadow-[0_30px_100px_rgba(0,0,0,0.35)] sm:p-9 lg:max-w-xl lg:border lg:border-slate-100 lg:p-5 lg:shadow-[0_20px_70px_rgba(15,23,42,0.1)]">
+          <div className="mb-7 text-center lg:mb-3">
+            <span className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-violet-50 px-3 py-1 text-xs font-semibold text-violet-700 lg:mb-1">
               <Sparkles aria-hidden="true" size={13} />
               YOUR CREATOR BUSINESS, STARTS HERE
             </span>
-            <h1 className="mx-auto max-w-lg text-3xl font-semibold leading-tight tracking-tight text-slate-950 sm:text-4xl">
+            <h1 className="mx-auto max-w-lg text-3xl font-semibold leading-tight tracking-tight text-slate-950 sm:text-4xl lg:text-3xl">
               Turn your audience into a storefront in 60 seconds.
             </h1>
-            <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-slate-500 sm:text-base">
+            <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-slate-500 sm:text-base lg:mt-1 lg:text-sm lg:leading-5">
               Tell us what you create. We&apos;ll shape it into products your
               audience will love.
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form onSubmit={handleSubmit} className="space-y-5 lg:space-y-3">
             <div>
               <label
                 htmlFor="instagram-handle"
-                className="mb-2 block text-sm font-semibold text-slate-800"
+                className="mb-2 block text-sm font-semibold text-slate-800 lg:mb-1"
               >
                 Your Instagram profile
                 <span className="ml-1 font-normal text-slate-400">
@@ -286,11 +466,11 @@ export default function Home() {
                   }}
                   placeholder="@yourhandle or instagram.com/yourhandle"
                   autoComplete="url"
-                  className="h-13 min-w-0 flex-1 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400"
+                  className="h-13 min-w-0 flex-1 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400 lg:h-10"
                   aria-describedby="instagram-hint"
                 />
               </div>
-              <p id="instagram-hint" className="mt-1.5 text-xs text-slate-400">
+              <p id="instagram-hint" className="mt-1.5 text-xs text-slate-400 lg:mt-1">
                 We&apos;ll use public profile details when available.
               </p>
             </div>
@@ -304,7 +484,7 @@ export default function Home() {
             <div>
               <label
                 htmlFor="creator-description"
-                className="mb-2 block text-sm font-semibold text-slate-800"
+                className="mb-2 block text-sm font-semibold text-slate-800 lg:mb-1"
               >
                 Tell us what you create
                 <span className="ml-1 font-normal text-slate-400">
@@ -322,12 +502,12 @@ export default function Home() {
                 placeholder="Tell us what you create, teach, or talk about in 1–2 lines. For example: I teach home workouts and Indian vegetarian protein recipes to busy professionals."
                 rows={4}
                 maxLength={2_000}
-                className="w-full resize-y rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm leading-6 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-violet-400 focus:bg-white focus:ring-4 focus:ring-violet-100"
+                className="w-full resize-y rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm leading-6 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-violet-400 focus:bg-white focus:ring-4 focus:ring-violet-100 lg:h-24 lg:resize-none lg:py-2"
                 aria-describedby="description-hint"
               />
               <p
                 id="description-hint"
-                className="mt-1.5 flex justify-between text-xs text-slate-400"
+                className="mt-1.5 flex justify-between text-xs text-slate-400 lg:mt-1"
               >
                 <span>A clear sentence helps us create better products.</span>
                 <span>{description.length}/2000</span>
@@ -355,13 +535,13 @@ export default function Home() {
               </p>
             )}
 
-            <div className="space-y-4 pt-1">
+            <div className="space-y-4 pt-1 lg:grid lg:grid-cols-2 lg:gap-3 lg:space-y-0 lg:pt-0">
               <fieldset>
-                <legend className="mb-2.5 text-sm font-semibold text-slate-800">
+                <legend className="mb-2.5 text-sm font-semibold text-slate-800 lg:mb-2">
                   Audience size
                 </legend>
                 <div
-                  className="flex flex-wrap gap-2"
+                  className="flex flex-wrap gap-2 lg:gap-1.5"
                   role="group"
                   aria-label="Audience size"
                 >
@@ -371,7 +551,7 @@ export default function Home() {
                       type="button"
                       onClick={() => setAudienceTier(tier)}
                       aria-pressed={audienceTier === tier}
-                      className={`rounded-full border px-4 py-2 text-sm font-medium transition ${
+                      className={`rounded-full border px-4 py-2 text-sm font-medium transition lg:px-3 lg:py-1.5 lg:text-xs ${
                         audienceTier === tier
                           ? "border-violet-600 bg-violet-600 text-white shadow-sm"
                           : "border-slate-200 bg-white text-slate-600 hover:border-violet-300 hover:text-violet-700"
@@ -384,11 +564,11 @@ export default function Home() {
               </fieldset>
 
               <fieldset>
-                <legend className="mb-2.5 text-sm font-semibold text-slate-800">
+                <legend className="mb-2.5 text-sm font-semibold text-slate-800 lg:mb-2">
                   Storefront language
                 </legend>
                 <div
-                  className="flex flex-wrap gap-2"
+                  className="flex flex-wrap gap-2 lg:gap-1.5"
                   role="group"
                   aria-label="Storefront language"
                 >
@@ -398,7 +578,7 @@ export default function Home() {
                       type="button"
                       onClick={() => setLanguage(option)}
                       aria-pressed={language === option}
-                      className={`rounded-full border px-4 py-2 text-sm font-medium transition ${
+                      className={`rounded-full border px-4 py-2 text-sm font-medium transition lg:px-3 lg:py-1.5 lg:text-xs ${
                         language === option
                           ? "border-slate-900 bg-slate-900 text-white shadow-sm"
                           : "border-slate-200 bg-white text-slate-600 hover:border-slate-400"
@@ -414,7 +594,7 @@ export default function Home() {
             <button
               type="submit"
               disabled={!canGenerate}
-              className="group flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-violet-600 px-5 py-3.5 text-base font-semibold text-white shadow-lg shadow-violet-200 transition hover:bg-violet-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500 disabled:shadow-none"
+              className="group flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-violet-600 px-5 py-3.5 text-base font-semibold text-white shadow-lg shadow-violet-200 transition hover:bg-violet-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500 disabled:shadow-none lg:min-h-11 lg:py-2 lg:text-sm"
             >
               {isGenerating ? (
                 <>
@@ -467,7 +647,7 @@ export default function Home() {
                 ))}
               </div>
             ) : (
-              <p className="text-center text-xs text-slate-400">
+              <p className="text-center text-xs text-slate-400 lg:hidden">
                 No design skills needed. Your first draft is ready in about a
                 minute.
               </p>
@@ -475,10 +655,21 @@ export default function Home() {
           </form>
         </section>
 
-        <p className="mt-6 text-center text-xs text-white/60">
+        <p className="mt-6 text-center text-xs text-white/60 lg:hidden">
           Built for creators who have something worth sharing.
         </p>
       </div>
-    </main>
+      </main>
+      {authMode && (
+        <AuthDialog
+          key={authMode}
+          open
+          initialMode={authMode}
+          redirectTo="/dashboard"
+          onClose={() => setAuthMode(null)}
+          onAuthenticated={handleAuthenticated}
+        />
+      )}
+      </>
   );
 }

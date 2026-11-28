@@ -30,15 +30,26 @@ export const productItemSchema = z.object({
   cta_label: z.string().trim().min(1),
 }).strict();
 
-export const storefrontDataSchema = z.object({
-  creator_profile: creatorProfileSchema,
-  primary_products: z.array(productItemSchema).length(3),
-  bonus_products: z.array(productItemSchema).min(3).max(6),
+export const productComparisonItemSchema = z.object({
+  id: z.string().trim().min(1),
+  label: z.string().trim().min(1),
+  product_ids: z.array(z.string().trim().min(1)).max(6),
 }).strict();
 
-export const storefrontGenerationSchema = storefrontDataSchema.extend({
-  bonus_products: z.array(productItemSchema).length(4),
+export const storefrontDataSchema = z.object({
+  creator_profile: creatorProfileSchema,
+  primary_products: z.array(productItemSchema).min(3).max(6),
+  bonus_products: z.array(productItemSchema).max(6),
+  comparison_items: z.array(productComparisonItemSchema).optional(),
 }).strict();
+
+export const storefrontGenerationSchema = storefrontDataSchema
+  .omit({ comparison_items: true })
+  .extend({
+    primary_products: z.array(productItemSchema).length(3),
+    bonus_products: z.array(productItemSchema).length(4),
+  })
+  .strict();
 
 export const productItemJsonSchema = z.toJSONSchema(productItemSchema);
 export const storefrontGenerationJsonSchema = z.toJSONSchema(
@@ -47,4 +58,5 @@ export const storefrontGenerationJsonSchema = z.toJSONSchema(
 
 export type CreatorProfile = z.infer<typeof creatorProfileSchema>;
 export type ProductItem = z.infer<typeof productItemSchema>;
+export type ProductComparisonItem = z.infer<typeof productComparisonItemSchema>;
 export type StorefrontData = z.infer<typeof storefrontDataSchema>;

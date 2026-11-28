@@ -117,22 +117,63 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_publishable_or_anon_key
 ```sql
 CREATE TABLE IF NOT EXISTS storefronts (
   slug TEXT PRIMARY KEY,
+  owner_id UUID REFERENCES auth.users(id) ON DELETE CASCADE,
   content JSONB NOT NULL,
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
+ALTER TABLE storefronts
+  ADD COLUMN IF NOT EXISTS owner_id UUID REFERENCES auth.users(id) ON DELETE CASCADE;
+
 ALTER TABLE storefronts ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "Allow public read" ON storefronts;
 CREATE POLICY "Allow public read" ON storefronts
-  FOR SELECT USING (true);
+  FOR SELECT TO anon, authenticated USING (true);
 
-CREATE POLICY "Allow public insert" ON storefronts
-  FOR INSERT WITH CHECK (true);
+DROP POLICY IF EXISTS "Allow public insert" ON storefronts;
+DROP POLICY IF EXISTS "Allow owner insert" ON storefronts;
+CREATE POLICY "Allow owner insert" ON storefronts
+  FOR INSERT TO authenticated WITH CHECK (auth.uid() = owner_id);
 ```
+The app allows guests to generate and edit a draft, but publishing requires a
+signed-in Supabase user. The authenticated insert policy stores that user's ID
+with the storefront. If you already created the table, run this updated SQL to
+add `owner_id` and replace the old public-insert policy. Existing rows have no
+owner until you backfill `owner_id`; they remain public but will not appear in
+an owner's dashboard automatically.
+
+### Supabase Authentication Setup
+
+In Supabase → Authentication → URL Configuration, allow the local and deployed
+absolute redirect URLs used by the app, including
+`http://localhost:3000/dashboard` and `http://localhost:3000/?publish=1`.
+Enable Google and Azure (Microsoft) under Authentication → Providers, configure
+their client credentials, and register Supabase's
+`https://<project-ref>.supabase.co/auth/v1/callback` URL with each provider.
 
 ---
 
 ## 4. Structured JSON Schema
+
+Each generated product is a complete, editable offer concept: the title,
+format, INR price, pricing rationale, description, 3–4 deliverables, and CTA
+are populated in the first draft. This does not generate a downloadable
+ebook/course file or connect payment processing; the public storefront makes
+that checkout limitation explicit.
+
+The generator starts each draft with exactly 3 primary products and 4 product
+ideas. In the editor, a storefront can contain 3–6 primary products and 0–6
+ideas. Creators can reorder products, promote ideas into the primary lineup,
+and move primary products back to ideas; the editor prevents fewer than 3 or
+more than 6 primary products. Only primary products appear on the published
+storefront.
+
+The editor seeds a product comparison table from the primary products'
+`whats_included` bullets. Creators can rename comparison rows, add or remove
+rows, and mark which primary products include each item. The optional
+`comparison_items` field saves those choices with the draft and published
+storefront.
 
 ```json
 {

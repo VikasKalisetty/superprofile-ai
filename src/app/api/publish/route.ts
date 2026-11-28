@@ -1,6 +1,9 @@
 import { randomBytes } from "node:crypto";
 import { storefrontDataSchema } from "@/lib/schema";
-import { supabase } from "@/lib/supabase";
+import {
+  createAuthenticatedSupabaseClient,
+  supabase,
+} from "@/lib/supabase";
 
 function createSlug(displayName: string): string {
   const name = displayName
@@ -14,6 +17,29 @@ function createSlug(displayName: string): string {
 }
 
 export async function POST(request: Request) {
+  const accessToken = /^Bearer\s+(.+)$/i.exec(
+    request.headers.get("authorization") ?? "",
+  )?.[1];
+
+  if (!accessToken) {
+    return Response.json(
+      { error: "Sign in or create an account before publishing." },
+      { status: 401 },
+    );
+  }
+
+  const {
+    data: { user },
+    error: authError,
+  } = await supabase.auth.getUser(accessToken);
+
+  if (authError || !user) {
+    return Response.json(
+      { error: "Your session has expired. Sign in again to publish." },
+      { status: 401 },
+    );
+  }
+
   let body: unknown;
   try {
     body = await request.json();
@@ -30,9 +56,14 @@ export async function POST(request: Request) {
   }
 
   const slug = createSlug(parsed.data.creator_profile.display_name);
-  const { error } = await supabase
+  const userSupabase = createAuthenticatedSupabaseClient(accessToken);
+  const { error } = await userSupabase
     .from("storefronts")
-    .insert({ slug, ...parsed.data });
+    .insert({
+      slug,
+      owner_id: user.id,
+      content: parsed.data,
+    });
 
   if (error) {
     console.error("Failed to publish storefront:", error.code);
