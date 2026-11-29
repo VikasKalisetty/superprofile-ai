@@ -15,7 +15,7 @@ const generateRequestSchema = z.object({
 });
 
 const fallbackMessage =
-  "We couldn't read this Instagram profile directly (it may be private or restricted). Add 1 line about your niche below to generate your store instantly.";
+  "We couldn't retrieve Instagram profile details from the server. Instagram may be limiting automated lookups; add 1 line about your niche below to generate your store instantly.";
 const unclearInputMessage =
   "Please add a clearer 1-sentence description of your niche, audience, or what you create.";
 
@@ -138,15 +138,27 @@ async function readInstagramProfile(handle: string): Promise<string | null> {
       `https://www.instagram.com/${encodeURIComponent(cleanHandle)}/`,
       {
         headers: {
-          Accept: "text/html",
-          "User-Agent": "Mozilla/5.0 (compatible; SuperProfileAI/1.0)",
+          Accept:
+            "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+          "Accept-Language": "en-US,en;q=0.9",
+          "Sec-Fetch-Dest": "document",
+          "Sec-Fetch-Mode": "navigate",
+          "Sec-Fetch-Site": "none",
+          "Upgrade-Insecure-Requests": "1",
+          "User-Agent":
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.1 Safari/605.1.15",
         },
-        redirect: "manual",
-        signal: AbortSignal.timeout(3_000),
+        signal: AbortSignal.timeout(8_000),
       },
     );
 
-    if (!response.ok) return null;
+    if (!response.ok) {
+      console.info("Instagram profile lookup was rejected", {
+        status: response.status,
+        redirected: response.redirected,
+      });
+      return null;
+    }
     const html = await readLimitedHtml(response);
     const metadata = getOpenGraphValues(html);
     const details = [metadata.title, metadata.description].filter(Boolean);
@@ -159,11 +171,19 @@ async function readInstagramProfile(handle: string): Promise<string | null> {
         ),
       )
     ) {
+      console.info("Instagram profile response contained no usable metadata", {
+        status: response.status,
+        redirected: response.redirected,
+        bytesRead: html.length,
+      });
       return null;
     }
 
     return details.join("\n");
-  } catch {
+  } catch (error) {
+    console.info("Instagram profile lookup failed", {
+      errorName: error instanceof Error ? error.name : "unknown",
+    });
     return null;
   }
 }
