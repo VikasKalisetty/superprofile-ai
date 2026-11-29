@@ -6,7 +6,7 @@ import type { Session } from "@supabase/supabase-js";
 import SuperProfileLogo from "@/components/SuperProfileLogo";
 import { supabase } from "@/lib/supabase";
 
-export type AuthDialogMode = "sign_in" | "sign_up";
+export type AuthDialogMode = "sign_in" | "sign_up" | "sign_in_required";
 
 type AuthDialogProps = {
   open: boolean;
@@ -44,6 +44,20 @@ export default function AuthDialog({
 
     try {
       if (mode === "sign_in") {
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email: email.trim(),
+          password,
+        });
+        if (error) throw error;
+        if (!data.session) {
+          throw new Error("We couldn't start your session. Please try again.");
+        }
+        onAuthenticated(data.session);
+        return;
+      }
+
+      if (mode === "sign_in_required") {
+        // User is signing in to track changes; just authenticate and close
         const { data, error } = await supabase.auth.signInWithPassword({
           email: email.trim(),
           password,
@@ -128,12 +142,18 @@ export default function AuthDialog({
               id="auth-dialog-title"
               className="mt-1 text-2xl font-semibold tracking-tight text-slate-950"
             >
-              {mode === "sign_in" ? "Welcome back" : "Create your account"}
+              {mode === "sign_in"
+                ? "Welcome back"
+                : mode === "sign_up"
+                  ? "Create your account"
+                  : "Sign in to keep changes"}
             </h2>
             <p className="mt-1 text-sm leading-5 text-slate-500">
               {mode === "sign_in"
                 ? "Sign in to manage your creator storefronts."
-                : "Your draft stays here while you set up your account."}
+                : mode === "sign_up"
+                  ? "Your draft stays here while you set up your account."
+                  : "Sign in to keep track of changes to your storefront."}
             </p>
           </div>
           <button

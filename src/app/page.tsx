@@ -239,8 +239,9 @@ export default function Home() {
   }
 
   function handleAuthenticated() {
-    setAuthMode(null);
-    router.push("/dashboard");
+    // Show sign-in required popup - storefront will be saved temporarily but
+    // changes won't be tracked until user signs in
+    setAuthMode("sign_in_required");
   }
 
   async function handleSignOut() {
@@ -254,7 +255,66 @@ export default function Home() {
   }
 
   if (storefront) {
-    return <StorefrontStudio data={storefront} onStartOver={startOver} />;
+    // Show shareable link popup after storefront generation
+    // The link is available immediately, but changes are only tracked after sign-in
+    setAuthMode("sign_in_required");
+    return (
+      <>
+        <StorefrontStudio data={storefront} onStartOver={startOver} />
+        <div
+          className="fixed inset-0 z-40 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm"
+          id="share-link-popup"
+        >
+          <div
+            className="bg-white rounded-xl p-8 max-w-sm w-full mx-4 sm:p-10 text-center"
+            role="alert"
+            aria-live="polite"
+          >
+            <h3 className="mb-4 text-xl font-semibold text-slate-900">
+              Storefront Generated! 🎉
+            </h3>
+            <p className="mb-6 text-slate-600">
+              Your storefront is ready. Share this link with your audience:
+            </p>
+            <div className="mb-6">
+              <input
+                type="text"
+                id="share-link-input"
+                value={window.location.origin + "/s/" + "temp"}
+                readOnly
+                className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                readOnly
+              />
+              <button
+                id="copy-link-btn"
+                className="mt-2 rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 transition"
+              >
+                Copy Link
+              </button>
+            </div>
+            <p className="text-sm text-slate-500">
+              Changes won't be saved until you{" "}
+              <span className="text-blue-600 font-medium" onClick={() => setAuthMode("sign_in")}>
+                sign in
+              </span>
+              to keep track of them.
+            </p>
+            <button
+              onClick={() => setAuthMode("sign_in")}
+              className="mt-4 rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 transition"
+            >
+              Sign in to Track Changes
+            </button>
+            <button
+              onClick={() => setAuthMode(null)}
+              className="mt-2 rounded-xl bg-slate-100 px-4 py-2 text-sm text-slate-700 hover:bg-slate-200 transition"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </>
+    );
   }
 
   const canGenerate =
@@ -298,13 +358,6 @@ export default function Home() {
             >
               <LogIn aria-hidden="true" size={15} />
               Log in
-            </button>
-            <button
-              type="button"
-              onClick={() => setAuthMode("sign_up")}
-              className="min-h-9 rounded-full bg-blue-600 px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-blue-700"
-            >
-              Sign up
             </button>
           </>
         )}
