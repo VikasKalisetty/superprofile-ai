@@ -49,7 +49,7 @@ export default function ProductComparison({
   return (
     <section
       aria-labelledby="product-comparison-title"
-      className="mt-10 rounded-3xl border border-blue-100 bg-white p-5 shadow-sm sm:p-7"
+      className="mt-10 rounded-3xl border border-blue-100 bg-white p-3 shadow-sm sm:p-7"
     >
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
@@ -72,7 +72,7 @@ export default function ProductComparison({
           <button
             type="button"
             onClick={addItem}
-            className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700 transition hover:bg-blue-100"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-blue-50 px-2.5 py-1.5 text-xs font-semibold text-blue-700 transition hover:bg-blue-100 sm:min-h-10 sm:gap-2 sm:px-4 sm:py-2 sm:text-sm"
           >
             <Plus aria-hidden="true" size={16} />
             Add comparison
@@ -80,103 +80,13 @@ export default function ProductComparison({
         )}
       </div>
 
-      <div className="mt-5 space-y-3 md:hidden">
-        {items.map((item, index) => (
-          <article
-            key={item.id}
-            className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4"
-          >
-            <div className="flex items-start gap-3">
-              <div className="min-w-0 flex-1">
-                {editable ? (
-                  <input
-                    type="text"
-                    aria-label={`Comparison feature ${index + 1}`}
-                    value={item.label}
-                    onChange={(event) =>
-                      updateItem(item.id, { label: event.target.value })
-                    }
-                    onBlur={() => {
-                      if (!item.label.trim()) {
-                        updateItem(item.id, { label: "New comparison" });
-                      }
-                    }}
-                    className="min-h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-800 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
-                  />
-                ) : (
-                  <h3 className="text-sm font-semibold text-slate-800">
-                    {item.label}
-                  </h3>
-                )}
-              </div>
-              {editable && (
-                <button
-                  type="button"
-                  onClick={() =>
-                    onChange?.(items.filter((entry) => entry.id !== item.id))
-                  }
-                  aria-label={`Remove ${item.label} comparison`}
-                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-400 transition hover:bg-rose-50 hover:text-rose-700"
-                >
-                  <X aria-hidden="true" size={16} />
-                </button>
-              )}
-            </div>
-
-            <ul className="mt-2 divide-y divide-slate-200/80">
-              {products.map((product) => {
-                const included = item.product_ids.includes(product.id);
-                return (
-                  <li
-                    key={product.id}
-                    className="flex items-center justify-between gap-3 py-3 first:pt-2 last:pb-1"
-                  >
-                    <div className="min-w-0">
-                      <p className="break-words text-sm font-medium leading-5 text-slate-700">
-                        {product.title}
-                      </p>
-                      <p className="mt-0.5 text-xs text-slate-500">
-                        ₹{product.price_inr.toLocaleString("en-IN")}
-                      </p>
-                    </div>
-                    {editable ? (
-                      <label className="inline-flex shrink-0 items-center gap-2 text-xs font-medium text-slate-600">
-                        <input
-                          type="checkbox"
-                          aria-label={`${item.label} included in ${product.title}`}
-                          checked={included}
-                          onChange={(event) =>
-                            toggleProduct(item, product.id, event.target.checked)
-                          }
-                          className="h-4 w-4 accent-blue-600"
-                        />
-                        {included ? "Included" : "Add"}
-                      </label>
-                    ) : included ? (
-                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700">
-                        <Check aria-hidden="true" size={14} />
-                        Included
-                      </span>
-                    ) : (
-                      <span className="shrink-0 text-xs text-slate-400">
-                        Not included
-                      </span>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </article>
-        ))}
-      </div>
-
-      <div className="mt-5 hidden overflow-x-auto rounded-2xl border border-slate-200 md:block">
-        <table className="w-full min-w-[620px] border-collapse text-left">
+      <div className="mt-4 overflow-hidden rounded-2xl border border-slate-200 md:mt-5 md:overflow-x-auto">
+        <table className="w-full table-fixed border-collapse text-left md:min-w-[620px] md:table-auto">
           <thead className="bg-blue-50/70">
             <tr>
               <th
                 scope="col"
-                className="sticky left-0 z-10 min-w-56 bg-blue-50 px-4 py-3 text-xs font-semibold uppercase tracking-wide text-slate-600"
+                className="w-[25%] bg-blue-50 px-1.5 py-2 text-[10px] font-semibold uppercase leading-tight tracking-wide text-slate-600 sm:px-4 sm:py-3 sm:text-xs md:sticky md:left-0 md:z-10 md:min-w-56"
               >
                 Feature
               </th>
@@ -184,15 +94,22 @@ export default function ProductComparison({
                 <th
                   key={product.id}
                   scope="col"
-                  className="min-w-36 px-4 py-3 text-sm font-semibold text-slate-800"
+                  className="px-1 py-2 text-[10px] font-semibold leading-tight text-slate-800 sm:px-4 sm:py-3 sm:text-sm md:min-w-36"
                 >
-                  <span className="block">{product.title}</span>
-                  <span className="mt-1 block text-xs font-medium text-blue-700">
+                  <span className="block break-words [overflow-wrap:anywhere]">
+                    {product.title}
+                  </span>
+                  <span className="mt-1 block text-[9px] font-medium text-blue-700 sm:text-xs">
                     ₹{product.price_inr.toLocaleString("en-IN")}
                   </span>
                 </th>
               ))}
-              {editable && <th scope="col" className="w-12 px-2 py-3" />}
+              {editable && (
+                <th
+                  scope="col"
+                  className="w-7 px-0.5 py-2 sm:w-12 sm:px-2 sm:py-3"
+                />
+              )}
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
@@ -200,7 +117,7 @@ export default function ProductComparison({
               <tr key={item.id} className="hover:bg-blue-50/30">
                 <th
                   scope="row"
-                  className="sticky left-0 z-[1] bg-white px-4 py-3 text-sm font-medium text-slate-700"
+                  className="bg-white px-1.5 py-2 text-[10px] font-medium leading-tight text-slate-700 sm:px-4 sm:py-3 sm:text-sm md:sticky md:left-0 md:z-[1]"
                 >
                   {editable ? (
                     <input
@@ -215,7 +132,7 @@ export default function ProductComparison({
                           updateItem(item.id, { label: "New comparison" });
                         }
                       }}
-                      className="min-h-9 w-full rounded-lg border border-slate-200 bg-white px-2.5 text-sm outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
+                      className="min-h-7 min-w-0 w-full rounded-md border border-slate-200 bg-white px-1 py-1 text-[10px] leading-tight outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 sm:min-h-9 sm:rounded-lg sm:px-2.5 sm:text-sm"
                     />
                   ) : (
                     item.label
@@ -224,7 +141,10 @@ export default function ProductComparison({
                 {products.map((product) => {
                   const included = item.product_ids.includes(product.id);
                   return (
-                    <td key={product.id} className="px-4 py-3 text-center">
+                    <td
+                      key={product.id}
+                      className="px-1 py-2 text-center sm:px-4 sm:py-3"
+                    >
                       {editable ? (
                         <input
                           type="checkbox"
@@ -233,7 +153,7 @@ export default function ProductComparison({
                           onChange={(event) =>
                             toggleProduct(item, product.id, event.target.checked)
                           }
-                          className="h-4 w-4 accent-blue-600"
+                          className="h-3.5 w-3.5 accent-blue-600 sm:h-4 sm:w-4"
                         />
                       ) : included ? (
                         <Check
@@ -253,14 +173,14 @@ export default function ProductComparison({
                   );
                 })}
                 {editable && (
-                  <td className="px-2 py-3 text-center">
+                  <td className="px-0.5 py-2 text-center sm:px-2 sm:py-3">
                     <button
                       type="button"
                       onClick={() =>
                         onChange?.(items.filter((entry) => entry.id !== item.id))
                       }
                       aria-label={`Remove ${item.label} comparison`}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition hover:bg-rose-50 hover:text-rose-700"
+                      className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-slate-400 transition hover:bg-rose-50 hover:text-rose-700 sm:h-8 sm:w-8"
                     >
                       <X aria-hidden="true" size={16} />
                     </button>
