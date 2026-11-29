@@ -280,10 +280,9 @@ export default function Home() {
               <input
                 type="text"
                 id="share-link-input"
-                value={window.location.origin + "/s/" + "temp"}
+                value={typeof window !== "undefined" ? window.location.origin + "/s/storefront" : ""}
                 readOnly
                 className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
-                readOnly
               />
               <button
                 id="copy-link-btn"
