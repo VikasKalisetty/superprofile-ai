@@ -80,7 +80,97 @@ export default function ProductComparison({
         )}
       </div>
 
-      <div className="mt-5 overflow-x-auto rounded-2xl border border-slate-200">
+      <div className="mt-5 space-y-3 md:hidden">
+        {items.map((item, index) => (
+          <article
+            key={item.id}
+            className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4"
+          >
+            <div className="flex items-start gap-3">
+              <div className="min-w-0 flex-1">
+                {editable ? (
+                  <input
+                    type="text"
+                    aria-label={`Comparison feature ${index + 1}`}
+                    value={item.label}
+                    onChange={(event) =>
+                      updateItem(item.id, { label: event.target.value })
+                    }
+                    onBlur={() => {
+                      if (!item.label.trim()) {
+                        updateItem(item.id, { label: "New comparison" });
+                      }
+                    }}
+                    className="min-h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-800 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
+                  />
+                ) : (
+                  <h3 className="text-sm font-semibold text-slate-800">
+                    {item.label}
+                  </h3>
+                )}
+              </div>
+              {editable && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    onChange?.(items.filter((entry) => entry.id !== item.id))
+                  }
+                  aria-label={`Remove ${item.label} comparison`}
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-400 transition hover:bg-rose-50 hover:text-rose-700"
+                >
+                  <X aria-hidden="true" size={16} />
+                </button>
+              )}
+            </div>
+
+            <ul className="mt-2 divide-y divide-slate-200/80">
+              {products.map((product) => {
+                const included = item.product_ids.includes(product.id);
+                return (
+                  <li
+                    key={product.id}
+                    className="flex items-center justify-between gap-3 py-3 first:pt-2 last:pb-1"
+                  >
+                    <div className="min-w-0">
+                      <p className="break-words text-sm font-medium leading-5 text-slate-700">
+                        {product.title}
+                      </p>
+                      <p className="mt-0.5 text-xs text-slate-500">
+                        ₹{product.price_inr.toLocaleString("en-IN")}
+                      </p>
+                    </div>
+                    {editable ? (
+                      <label className="inline-flex shrink-0 items-center gap-2 text-xs font-medium text-slate-600">
+                        <input
+                          type="checkbox"
+                          aria-label={`${item.label} included in ${product.title}`}
+                          checked={included}
+                          onChange={(event) =>
+                            toggleProduct(item, product.id, event.target.checked)
+                          }
+                          className="h-4 w-4 accent-blue-600"
+                        />
+                        {included ? "Included" : "Add"}
+                      </label>
+                    ) : included ? (
+                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700">
+                        <Check aria-hidden="true" size={14} />
+                        Included
+                      </span>
+                    ) : (
+                      <span className="shrink-0 text-xs text-slate-400">
+                        Not included
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </article>
+        ))}
+      </div>
+
+      <div className="mt-5 hidden overflow-x-auto rounded-2xl border border-slate-200 md:block">
         <table className="w-full min-w-[620px] border-collapse text-left">
           <thead className="bg-blue-50/70">
             <tr>

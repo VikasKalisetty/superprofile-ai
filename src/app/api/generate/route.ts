@@ -15,7 +15,7 @@ const generateRequestSchema = z.object({
 });
 
 const fallbackMessage =
-  "We couldn't retrieve Instagram profile details from the server. Instagram may be limiting automated lookups; add 1 line about your niche below to generate your store instantly.";
+  "We couldn't retrieve profile details from Instagram. This can happen when Instagram limits server lookups or when profile details aren't public; it doesn't necessarily mean the account is private. Add 1 line about your niche below to generate your store instantly.";
 const unclearInputMessage =
   "Please add a clearer 1-sentence description of your niche, audience, or what you create.";
 
