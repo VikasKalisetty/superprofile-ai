@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1050" viewBox="0 0 1600 1050" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1600" y2="1050" gradientUnits="userSpaceOnUse"><stop stop-color="#F4F8FC"/><stop offset="1" stop-color="#EDF3FA"/></linearGradient>
+    <linearGradient id="brand" x1="1230" y1="34" x2="1430" y2="87" gradientUnits="userSpaceOnUse"><stop stop-color="#2672F5"/><stop offset="1" stop-color="#5C5FEF"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#344B68" flood-opacity=".08"/></filter>
+    <style>
+      .sans{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.muted{fill:#738198}.dark{fill:#17243B}.small{font-size:13px}.label{font-size:12px;font-weight:700;letter-spacing:.06em}.body{font-size:14px}.bold{font-weight:700}.semibold{font-weight:600}
+    </style>
+  </defs>
+  <rect width="1600" height="1050" fill="url(#bg)"/>
+  <!-- top navigation -->
+  <rect width="1600" height="82" fill="#FFFFFF"/>
+  <path d="M0 81.5H1600" stroke="#E5EAF1"/>
+  <rect x="46" y="23" width="38" height="38" rx="12" fill="#246BEE"/>
+  <path d="M57 43.5 64 50l10-14" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="96" y="49" class="sans dark" font-size="20" font-weight="750">superprofile</text>
+  <text x="255" y="48" class="sans muted" font-size="14">Creator studio</text>
+  <rect x="416" y="26" width="260" height="31" rx="15.5" fill="#F0F5FD"/>
+  <circle cx="434" cy="41.5" r="5" fill="#2EBD85"/><text x="447" y="46" class="sans" font-size="12" font-weight="650" fill="#4E6078">DRAFT STOREFRONT · SAVED</text>
+  <text x="1134" y="48" class="sans muted" font-size="14">Help</text>
+  <circle cx="1201" cy="41" r="17" fill="#F0E9FF"/><text x="1201" y="46" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#7653C4">AK</text>
+  <text x="1228" y="47" class="sans dark" font-size="13" font-weight="600">Ananya</text>
+  <rect x="1321" y="20" width="229" height="44" rx="13" fill="url(#brand)"/><text x="1351" y="47" class="sans" font-size="14" font-weight="700" fill="white">Preview &amp; publish</text><path d="m1513 37 5 5-5 5m5-5h-17" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- heading -->
+  <text x="48" y="132" class="sans dark" font-size="27" font-weight="750">Build your storefront</text>
+  <text x="48" y="159" class="sans muted" font-size="14">Add the offers you want to sell. We’ll help you fill in each detail as you go.</text>
+  <rect x="1393" y="112" width="158" height="37" rx="11" fill="#FFFFFF" stroke="#DCE4EE"/><path d="M1412 130h16m-8-8v16" stroke="#62738B" stroke-width="1.6" stroke-linecap="round"/><text x="1437" y="135" class="sans" font-size="13" font-weight="650" fill="#485970">Store settings</text>
+  <!-- main columns -->
+  <!-- library -->
+  <rect x="40" y="184" width="268" height="812" rx="20" fill="#FFFFFF" filter="url(#shadow)"/>
+  <text x="62" y="220" class="sans dark" font-size="17" font-weight="700">Offer blocks</text>
+  <text x="62" y="243" class="sans muted" font-size="12">Drag a block into your storefront</text>
+  <rect x="60" y="263" width="228" height="39" rx="10" fill="#F5F7FB"/>
+  <circle cx="78" cy="281" r="6" stroke="#8795A8" stroke-width="1.5"/><path d="m83 286 5 5" stroke="#8795A8" stroke-width="1.5" stroke-linecap="round"/><text x="99" y="286" class="sans" font-size="12" fill="#8C98A9">Find an offer type</text>
+  <text x="62" y="333" class="sans muted label">DIGITAL PRODUCTS</text>
+  <!-- blocks -->
+  <g class="sans">
+   <rect x="60" y="350" width="228" height="73" rx="13" fill="#FFFFFF" stroke="#E2E8F0"/><rect x="73" y="365" width="42" height="42" rx="11" fill="#EAF2FF"/><path d="M87 374h14v22H87zM90 379h8m-8 4h8m-8 4h6" stroke="#3878E8" stroke-width="1.6" stroke-linejoin="round"/><text x="127" y="378" font-size="14" font-weight="700" fill="#24344D">E-book / guide</text><text x="127" y="399" font-size="11" fill="#8290A2">A self-paced resource</text><path d="M270 374v2m0 5v2m0 5v2" stroke="#A2AEBD" stroke-width="2.5" stroke-linecap="round"/>
+   <rect x="60" y="433" width="228" height="73" rx="13" fill="#FFFFFF" stroke="#E2E8F0"/><rect x="73" y="448" width="42" height="42" rx="11" fill="#F0EAFF"/><rect x="84" y="459" width="20" height="19" rx="3" stroke="#8059D4" stroke-width="1.6"/><path d="M88 464h12m-12 4h8" stroke="#8059D4" stroke-width="1.4"/><text x="127" y="461" font-size="14" font-weight="700" fill="#24344D">Template pack</text><text x="127" y="482" font-size="11" fill="#8290A2">Reusable tools &amp; sheets</text><path d="M270 457v2m0 5v2m0 5v2" stroke="#A2AEBD" stroke-width="2.5" stroke-linecap="round"/>
+   <rect x="60" y="516" width="228" height="73" rx="13" fill="#FFFFFF" stroke="#E2E8F0"/><rect x="73" y="531" width="42" height="42" rx="11" fill="#E9F8F2"/><circle cx="94" cy="546" r="7" stroke="#25936D" stroke-width="1.6"/><path d="M81 565c1-7 6-10 13-10s12 3 13 10" stroke="#25936D" stroke-width="1.6" stroke-linecap="round"/><text x="127" y="544" font-size="14" font-weight="700" fill="#24344D">1:1 consultation</text><text x="127" y="565" font-size="11" fill="#8290A2">Personal expert session</text><path d="M270 540v2m0 5v2m0 5v2" stroke="#A2AEBD" stroke-width="2.5" stroke-linecap="round"/>
+   <rect x="60" y="599" width="228" height="73" rx="13" fill="#FFFFFF" stroke="#E2E8F0"/><rect x="73" y="614" width="42" height="42" rx="11" fill="#FFF4E7"/><rect x="83" y="625" width="22" height="17" rx="3" stroke="#D7852D" stroke-width="1.6"/><path d="m84 627 10 7 10-7" stroke="#D7852D" stroke-width="1.5"/><text x="127" y="627" font-size="14" font-weight="700" fill="#24344D">Live workshop</text><text x="127" y="648" font-size="11" fill="#8290A2">Teach a focused skill</text><path d="M270 623v2m0 5v2m0 5v2" stroke="#A2AEBD" stroke-width="2.5" stroke-linecap="round"/>
+   <rect x="60" y="682" width="228" height="73" rx="13" fill="#FFFFFF" stroke="#E2E8F0"/><rect x="73" y="697" width="42" height="42" rx="11" fill="#E9F7FA"/><rect x="82" y="708" width="24" height="16" rx="4" stroke="#21839A" stroke-width="1.6"/><path d="M86 729h16m-8-5v5m-4-12h8" stroke="#21839A" stroke-width="1.5"/><text x="127" y="710" font-size="14" font-weight="700" fill="#24344D">Group program</text><text x="127" y="731" font-size="11" fill="#8290A2">Cohort or community</text><path d="M270 706v2m0 5v2m0 5v2" stroke="#A2AEBD" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <path d="M60 781H288" stroke="#E8EDF3"/>
+  <circle cx="76" cy="810" r="12" fill="#F0F5FD"/><path d="M76 804v12m-6-6h12" stroke="#5278BA" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="98" y="806" class="sans" font-size="12" font-weight="650" fill="#485970">Start with 2–4 offers</text><text x="98" y="825" class="sans" font-size="11" fill="#8794A6">A focused store is easier to browse.</text>
+  <rect x="60" y="895" width="228" height="70" rx="12" fill="#F7F9FC"/><text x="76" y="922" class="sans" font-size="12" font-weight="650" fill="#506078">Need an idea?</text><text x="76" y="943" class="sans" font-size="11" fill="#8592A4">Ask AI for a starting offer</text><path d="m263 923 5 5-5 5" stroke="#8592A4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- builder canvas -->
+  <rect x="328" y="184" width="746" height="812" rx="20" fill="#FFFFFF" filter="url(#shadow)"/>
+  <text x="354" y="220" class="sans dark" font-size="17" font-weight="700">Your offers</text>
+  <rect x="460" y="200" width="79" height="25" rx="12.5" fill="#EEF3FA"/><text x="499.5" y="217" class="sans" text-anchor="middle" font-size="11" font-weight="700" fill="#61728A">2 OFFERS</text>
+  <text x="354" y="244" class="sans muted" font-size="12">Drop blocks here, then complete the details for each offer.</text>
+  <rect x="964" y="199" width="84" height="34" rx="10" fill="#FFFFFF" stroke="#DFE6EF"/><path d="M980 211v10m-4-5 4 5 4-5" stroke="#718096" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="990" y="220" class="sans" font-size="11" font-weight="650" fill="#63728A">Reorder</text>
+  <!-- first card -->
+  <rect x="350" y="270" width="702" height="247" rx="16" fill="#FFFFFF" stroke="#DDE5EF"/>
+  <rect x="350" y="270" width="702" height="51" rx="16" fill="#FAFBFD"/><path d="M350 321h702" stroke="#E8EDF3"/>
+  <circle cx="376" cy="295" r="12" fill="#EAF2FF"/><text x="376" y="299" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#3975DB">1</text>
+  <rect x="398" y="281" width="104" height="27" rx="13.5" fill="#EAF2FF"/><text x="450" y="299" text-anchor="middle" class="sans" font-size="11" font-weight="650" fill="#3975DB">E-book / guide</text>
+  <rect x="975" y="286" width="7" height="3" rx="1.5" fill="#96A2B2"/><rect x="975" y="293" width="7" height="3" rx="1.5" fill="#96A2B2"/><rect x="975" y="300" width="7" height="3" rx="1.5" fill="#96A2B2"/><path d="M1014 291h13m-11 0v16h9v-16m-6 0v-3h4v3" stroke="#A3AFBE" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="374" y="348" class="sans" font-size="11" font-weight="700" fill="#687890" letter-spacing=".04em">OFFER NAME</text>
+  <rect x="374" y="358" width="422" height="42" rx="9" fill="#FFFFFF" stroke="#C9D5E3"/><text x="389" y="384" class="sans dark" font-size="13">30-Day Home Workout Blueprint</text>
+  <text x="814" y="348" class="sans" font-size="11" font-weight="700" fill="#687890" letter-spacing=".04em">PRICE</text>
+  <rect x="814" y="358" width="212" height="42" rx="9" fill="#FFFFFF" stroke="#C9D5E3"/><text x="829" y="384" class="sans" font-size="13" fill="#687890">₹</text><text x="847" y="384" class="sans dark" font-size="13">499</text><text x="1008" y="384" text-anchor="end" class="sans" font-size="11" fill="#8794A5">INR</text>
+  <text x="374" y="425" class="sans" font-size="11" font-weight="700" fill="#687890" letter-spacing=".04em">WHAT WILL THE CUSTOMER GET?</text>
+  <rect x="374" y="436" width="652" height="58" rx="9" fill="#FFFFFF" stroke="#C9D5E3"/><text x="389" y="459" class="sans" font-size="12" fill="#52637B">A practical at-home training plan with simple progressions and</text><text x="389" y="478" class="sans" font-size="12" fill="#52637B">Indian meal guidance for busy beginners.</text>
+  <!-- second card incomplete -->
+  <rect x="350" y="535" width="702" height="218" rx="16" fill="#FFFFFF" stroke="#DDE5EF"/>
+  <rect x="350" y="535" width="702" height="51" rx="16" fill="#FAFBFD"/><path d="M350 586h702" stroke="#E8EDF3"/>
+  <circle cx="376" cy="560" r="12" fill="#F0EAFF"/><text x="376" y="564" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#7653C4">2</text>
+  <rect x="398" y="546" width="105" height="27" rx="13.5" fill="#F0EAFF"/><text x="450.5" y="564" text-anchor="middle" class="sans" font-size="11" font-weight="650" fill="#7653C4">Template pack</text>
+  <rect x="975" y="551" width="7" height="3" rx="1.5" fill="#96A2B2"/><rect x="975" y="558" width="7" height="3" rx="1.5" fill="#96A2B2"/><rect x="975" y="565" width="7" height="3" rx="1.5" fill="#96A2B2"/>
+  <text x="374" y="613" class="sans" font-size="11" font-weight="700" fill="#687890" letter-spacing=".04em">OFFER NAME</text>
+  <rect x="374" y="623" width="422" height="42" rx="9" fill="#FFFFFF" stroke="#C9D5E3"/><text x="389" y="649" class="sans" font-size="13" fill="#A0AABA">Name this offer</text>
+  <text x="814" y="613" class="sans" font-size="11" font-weight="700" fill="#687890" letter-spacing=".04em">PRICE</text>
+  <rect x="814" y="623" width="212" height="42" rx="9" fill="#FFFFFF" stroke="#C9D5E3"/><text x="829" y="649" class="sans" font-size="13" fill="#9AA6B5">₹  Set a price</text>
+  <rect x="374" y="684" width="652" height="48" rx="10" fill="#F5F8FE" stroke="#D6E3F7" stroke-dasharray="5 5"/><path d="M398 708h18m-9-9v18" stroke="#4380E8" stroke-width="1.5" stroke-linecap="round"/><text x="428" y="712" class="sans" font-size="12" font-weight="650" fill="#4775C0">Add a short description</text><text x="1007" y="712" text-anchor="end" class="sans" font-size="11" fill="#8A98AB">Optional now</text>
+  <!-- drop target -->
+  <rect x="350" y="775" width="702" height="184" rx="16" fill="#F9FBFF" stroke="#89B2F8" stroke-width="1.5" stroke-dasharray="7 7"/>
+  <circle cx="701" cy="827" r="22" fill="#E9F1FF"/><path d="M701 816v22m-11-11h22" stroke="#4B81DD" stroke-width="2" stroke-linecap="round"/>
+  <text x="701" y="872" text-anchor="middle" class="sans dark" font-size="15" font-weight="700">Drop another offer here</text>
+  <text x="701" y="895" text-anchor="middle" class="sans muted" font-size="12">Or choose a block from the left</text>
+  <rect x="630" y="914" width="142" height="28" rx="9" fill="#FFFFFF" stroke="#DFE6EF"/><path d="M649 923v10m-5-5h10" stroke="#74839A" stroke-width="1.3" stroke-linecap="round"/><text x="667" y="933" class="sans" font-size="11" font-weight="650" fill="#65758D">Add blank offer</text>
+  <!-- preview -->
+  <rect x="1094" y="184" width="466" height="812" rx="20" fill="#FFFFFF" filter="url(#shadow)"/>
+  <text x="1120" y="220" class="sans dark" font-size="17" font-weight="700">Live storefront</text>
+  <circle cx="1512" cy="215" r="4" fill="#2EBD85"/><text x="1499" y="220" text-anchor="end" class="sans" font-size="11" fill="#75859A">UPDATING</text>
+  <text x="1120" y="244" class="sans muted" font-size="12">See how your offers look to customers.</text>
+  <!-- phone mock -->
+  <rect x="1163" y="277" width="329" height="583" rx="31" fill="#F5F7FB" stroke="#DCE4EE"/>
+  <rect x="1175" y="289" width="305" height="559" rx="23" fill="#FFFFFF"/>
+  <rect x="1270" y="298" width="115" height="15" rx="7.5" fill="#17243B"/>
+  <circle cx="1325" cy="353" r="26" fill="#EDE7FA"/><text x="1325" y="359" text-anchor="middle" class="sans" font-size="16" font-weight="700" fill="#7355B5">AK</text>
+  <text x="1327" y="397" text-anchor="middle" class="sans dark" font-size="18" font-weight="750">Ananya Kapoor</text>
+  <rect x="1265" y="408" width="124" height="23" rx="11.5" fill="#F2EEFC"/><text x="1327" y="424" text-anchor="middle" class="sans" font-size="10" font-weight="650" fill="#795DB8">FITNESS COACH</text>
+  <text x="1327" y="454" text-anchor="middle" class="sans" font-size="11" fill="#78869A">Helping busy people build realistic</text><text x="1327" y="471" text-anchor="middle" class="sans" font-size="11" fill="#78869A">strength and nutrition habits.</text>
+  <path d="M1193 491h269" stroke="#EEF1F5"/>
+  <text x="1197" y="519" class="sans dark" font-size="13" font-weight="700">Offers for you</text>
+  <rect x="1192" y="535" width="271" height="123" rx="13" fill="#FFFFFF" stroke="#E3E9F0"/>
+  <rect x="1205" y="547" width="68" height="20" rx="10" fill="#EAF2FF"/><text x="1239" y="561" text-anchor="middle" class="sans" font-size="9" font-weight="700" fill="#3975DB">E-BOOK</text><text x="1448" y="562" text-anchor="end" class="sans dark" font-size="12" font-weight="750">₹499</text>
+  <text x="1205" y="587" class="sans dark" font-size="12" font-weight="700">30-Day Home Workout</text><text x="1205" y="604" class="sans dark" font-size="12" font-weight="700">Blueprint</text>
+  <text x="1205" y="627" class="sans" font-size="10" fill="#8290A2">A simple plan for busy beginners.</text><text x="1205" y="646" class="sans" font-size="10" font-weight="650" fill="#3472E0">View details  →</text>
+  <rect x="1192" y="670" width="271" height="117" rx="13" fill="#FFFFFF" stroke="#E3E9F0"/>
+  <rect x="1205" y="682" width="91" height="20" rx="10" fill="#F0EAFF"/><text x="1250.5" y="696" text-anchor="middle" class="sans" font-size="9" font-weight="700" fill="#7653C4">TEMPLATE PACK</text><text x="1448" y="697" text-anchor="end" class="sans dark" font-size="12" font-weight="750">₹—</text>
+  <text x="1205" y="722" class="sans dark" font-size="12" font-weight="700">Your next offer</text><text x="1205" y="743" class="sans" font-size="10" fill="#A0AABA">Complete the name and price</text><text x="1205" y="765" class="sans" font-size="10" fill="#A0AABA">to finish this product card.</text>
+  <rect x="1201" y="804" width="253" height="30" rx="9" fill="#F4F7FB"/><text x="1327" y="824" text-anchor="middle" class="sans" font-size="10" fill="#8290A2">Powered by SuperProfile</text>
+  <rect x="1120" y="883" width="414" height="78" rx="13" fill="#F5F8FD"/><circle cx="1145" cy="908" r="10" fill="#E6EFFD"/><path d="M1145 903v10m-5-5h10" stroke="#4F7EC9" stroke-width="1.4" stroke-linecap="round"/><text x="1164" y="907" class="sans" font-size="11" font-weight="700" fill="#52637A">Customer preview stays in sync</text><text x="1164" y="928" class="sans" font-size="11" fill="#8290A2">Reorder or edit an offer to see it update.</text>
+  <!-- drag gesture hint -->
+  <path d="M297 464c25-7 34 8 48 24" stroke="#4C83E5" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/><path d="m339 484 8 6-10 2" stroke="#4C83E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
